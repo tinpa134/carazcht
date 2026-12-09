@@ -182,6 +182,15 @@ function render() {
   renderChapter();
   updateProgress();
 
+  if (window.siteAnalytics) {
+    const pageName = chapters[currentChapter].type === "cover"
+      ? "Front Cover"
+      : chapters[currentChapter].type === "back"
+        ? "Final Page"
+        : `Chapter ${currentChapter}: ${chapters[currentChapter].title}`;
+    window.siteAnalytics.trackPage(pageName);
+  }
+
   prevBtn.disabled = currentChapter === 0;
   prevBtn.style.opacity = currentChapter === 0 ? "0.45" : "1";
 
