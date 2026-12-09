@@ -24,15 +24,12 @@ The site includes `robots.txt` and `sitemap.xml` to help search engines discover
 
 ## Reader analytics
 
-The site can report visits with Google Analytics and a privacy-friendly GoatCounter view counter.
+The site supports Google Tag Manager, direct Google Analytics, and a privacy-friendly GoatCounter view counter.
 
-1. Create a Google Analytics 4 property and copy its Measurement ID (for example `G-ABC1234567`).
-2. Create a GoatCounter site and copy its site code (the name before `.goatcounter.com`).
-3. Add both values to `index.html`:
+Google Tag Manager is installed with the container ID `GTM-TBXSZT7G`. To collect visits, configure and publish a Google tag in that container:
 
-```html
-<meta name="google-analytics-id" content="G-ABC1234567" />
-<meta name="goatcounter-code" content="mysite" />
-```
+1. In Tag Manager, create a **Google tag** using your Google Analytics Measurement ID (starts with `G-`) and set it to fire on all pages.
+2. To report chapter navigation too, create a **Custom Event** trigger named `storybook_page_view`, then a Google Analytics event tag using that trigger. Set the event name to `chapter_view`, with `page_title` and `page_location` event parameters mapped to Data Layer Variables of the same names.
+3. Submit and publish the container in Tag Manager.
 
-The tracking scripts do not run until valid values are configured. Chapter navigation is reported as a page view inside the single-page reader.
+Alternatively, set `google-analytics-id` in `index.html` to a `G-` Measurement ID for direct Analytics tracking instead of Tag Manager. For GoatCounter, set `goatcounter-code` to the site code (the name before `.goatcounter.com`). Chapter navigation is reported as individual reader events.

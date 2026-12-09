@@ -1,4 +1,7 @@
 (function () {
+  const tagManagerId = document
+    .querySelector('meta[name="google-tag-manager-id"]')
+    ?.content.trim();
   const googleId = document
     .querySelector('meta[name="google-analytics-id"]')
     ?.content.trim();
@@ -6,6 +9,8 @@
     .querySelector('meta[name="goatcounter-code"]')
     ?.content.trim();
   const pendingViews = [];
+  const hasTagManager = /^GTM-[A-Z0-9]+$/i.test(tagManagerId || "");
+  const hasGoogleAnalytics = /^G-[A-Z0-9]+$/i.test(googleId || "");
 
   function trackGoatCounter(path) {
     if (!/^[-a-zA-Z0-9]+$/.test(goatCounterCode)) {
@@ -25,10 +30,18 @@
 
   window.siteAnalytics = {
     trackPage(path) {
-      if (/^G-[A-Z0-9]+$/i.test(googleId || "")) {
+      const pageLocation = `${window.location.href}#${encodeURIComponent(path)}`;
+
+      if (hasTagManager) {
+        window.dataLayer.push({
+          event: "storybook_page_view",
+          page_title: path,
+          page_location: pageLocation
+        });
+      } else if (hasGoogleAnalytics) {
         window.gtag("event", "page_view", {
-          page_title: document.title,
-          page_location: `${window.location.href}#${encodeURIComponent(path)}`
+          page_title: path,
+          page_location: pageLocation
         });
       }
 
@@ -38,7 +51,18 @@
     }
   };
 
-  if (/^G-[A-Z0-9]+$/i.test(googleId || "")) {
+  if (hasTagManager) {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      "gtm.start": new Date().getTime(),
+      event: "gtm.js"
+    });
+
+    const tagManagerScript = document.createElement("script");
+    tagManagerScript.async = true;
+    tagManagerScript.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(tagManagerId)}`;
+    document.head.appendChild(tagManagerScript);
+  } else if (hasGoogleAnalytics) {
     const measurementScript = document.createElement("script");
     measurementScript.async = true;
     measurementScript.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(googleId)}`;
