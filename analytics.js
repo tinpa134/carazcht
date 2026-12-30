@@ -53,15 +53,6 @@
 
   if (hasTagManager) {
     window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({
-      "gtm.start": new Date().getTime(),
-      event: "gtm.js"
-    });
-
-    const tagManagerScript = document.createElement("script");
-    tagManagerScript.async = true;
-    tagManagerScript.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(tagManagerId)}`;
-    document.head.appendChild(tagManagerScript);
   } else if (hasGoogleAnalytics) {
     const measurementScript = document.createElement("script");
     measurementScript.async = true;
